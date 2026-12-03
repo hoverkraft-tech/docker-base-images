@@ -232,7 +232,7 @@ exec sleep infinity`,
 		assert.strictEqual(output.trim(), "false");
 	});
 
-	for (const [message, expectedExitCode] of [
+	for (const [message, expectedExitCode, warning] of [
 		["feat: add a shared linter", 0],
 		["feat!: change the release contract", 0],
 		[
@@ -240,13 +240,17 @@ exec sleep infinity`,
 			0,
 		],
 		["build(deps): bump a dependency", 0],
-		["build(deps): Bump a dependency", 1],
+		["build(deps): Bump a dependency", 0, "subject-case"],
 		[
 			"unknown(deps): bump a dependency\n\nupdated-dependencies:\n- dependency-name: example\n\nSigned-off-by: dependabot[bot] <support@github.com>",
 			1,
 		],
-		["fix: keep headers bounded ".padEnd(101, "x"), 1],
-		[`fix: keep body lines bounded\n\n${"x".repeat(101)}`, 1],
+		["fix: keep headers bounded ".padEnd(101, "x"), 0, "header-max-length"],
+		[
+			`fix: keep body lines bounded\n\n${"x".repeat(101)}`,
+			0,
+			"body-max-line-length",
+		],
 		["fix: end a subject with a full stop.", 1],
 		["invalid commit message", 1],
 	]) {
@@ -259,6 +263,9 @@ exec sleep infinity`,
 				{ COMMIT_MESSAGE: message },
 			);
 			assert.strictEqual(exitCode, expectedExitCode, output);
+			if (warning) {
+				assert.ok(output.includes(warning), output);
+			}
 			const files = await container.exec(["ls", "-A", workspace]);
 			assert.strictEqual(files.output, "");
 		});

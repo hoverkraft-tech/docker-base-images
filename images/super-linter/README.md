@@ -23,7 +23,7 @@ The published image runs as root, as required by GitHub Docker actions. For loca
 - supports overriding `VALIDATE_JAVASCRIPT_TOOLCHAIN=biome|eslint-prettier`
 - supports overriding `VALIDATE_PYTHON_TOOLCHAIN=black|ruff-format`
 - fails fast on unsupported toolchain names
-- supplies conventional commit rules as a global fallback without writing configuration in the workspace
+- bundles the Hoverkraft commitlint preset as a global fallback without writing configuration in the workspace
 - respects `VALIDATE_GIT_COMMITLINT=false`; with toolchain selectors enabled, explicit `true` keeps commitlint enabled without restricting other validators
 - accepts `$/` self-repository action and reusable workflow references with both default and project-provided Actionlint configurations
 
@@ -183,15 +183,22 @@ arguments supplied through `GITHUB_ACTIONS_COMMAND_ARGS` are preserved.
 
 ## Commitlint configuration
 
-The shared policy is the unmodified
-[`@commitlint/config-conventional` preset](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional),
-including its Conventional Commits parser. It accepts breaking-change headers
-such as `feat!:` and applies the same rules to contributor and bot messages.
-The preset and validator versions are supplied by the pinned image.
+The image bundles
+[`@hoverkraft/commitlint-config`](https://github.com/hoverkraft-tech/commitlint-config)
+from its lockfile at build time. Conventional types, required subjects and
+whitespace rules remain blocking. Subject casing and line lengths produce
+warnings for contributors and bots. The image release pins the policy version.
+
+Repositories can extend `@hoverkraft/commitlint-config` without creating a root
+npm manifest, installing dependencies or downloading the preset at lint time.
+Local commit hooks need their own installed CLI and presets. Nx workspaces also
+keep `@commitlint/config-nx-scopes` and install workspace dependencies so the Nx
+project graph is available.
 
 Commitlint discovers project configuration itself, including parent directories
 and the `commitlint` field in `package.json` or `package.yaml`. Project rules take
-precedence over the bundled rules.
+precedence over the bundled rules. Locally installed presets also take precedence
+over the bundled preset.
 
 The entrypoint installs the bundled rules in
 `${XDG_CONFIG_HOME:-$HOME/.config}/commitlint/config.cjs` when no global
