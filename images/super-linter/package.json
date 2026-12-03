@@ -1,0 +1,8 @@
+{
+	"name": "hoverkraft-super-linter-policy",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"@hoverkraft/commitlint-config": "0.0.2"
+	}
+}
