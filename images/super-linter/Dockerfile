@@ -1,5 +1,10 @@
 FROM ghcr.io/super-linter/super-linter:slim-v9.0.0
 
+COPY package.json package-lock.json /usr/local/lib/super-linter/
+RUN npm ci --prefix /usr/local/lib/super-linter --ignore-scripts --no-audit --no-fund \
+    && npm cache clean --force
+ENV NODE_PATH=/usr/local/lib/super-linter/node_modules
+
 HEALTHCHECK --interval=5m --timeout=10s --start-period=30s --retries=3 CMD ["/bin/sh", "-c", "test -d /github/home"]
 
 COPY entrypoint.sh /usr/local/bin/super-linter-entrypoint

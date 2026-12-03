@@ -38,7 +38,9 @@ updates:
       prefix: build
       include: scope
     open-pull-requests-limit: 20
-    directory: "/images/testcontainers-node"
+    directories:
+      - "/images/testcontainers-node"
+      - "/images/super-linter"
     schedule:
       interval: weekly
       day: friday
