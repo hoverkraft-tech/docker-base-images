@@ -10,6 +10,9 @@ The published image runs as root, as required by GitHub Docker actions. For loca
 
 - defaults `RUN_LOCAL=false` when `GITHUB_ACTIONS=true`, otherwise `RUN_LOCAL=true`
 - defaults `USE_FIND_ALGORITHM=true` for local runs; CI uses Super-Linter's Git discovery and summary defaults
+- defaults `GOTOOLCHAIN=local` to use the compiler bundled with golangci-lint
+- defaults `VALIDATE_GO=false` when the workspace has a root `go.mod` and module linting is enabled; `GO_MODULES` checks all packages, while standalone projects retain `GO`
+- uses the root `pyproject.toml` for Black and isort unless an explicit config filename or a dedicated rules file is provided
 - defaults `LOG_LEVEL=WARN`
 - uses Super-Linter's `LOG_FILE=super-linter.log` default; enable file logging with `CREATE_LOG_FILE=true`
 - defaults `IGNORE_GITIGNORED_FILES=true`

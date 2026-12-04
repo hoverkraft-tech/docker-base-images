@@ -448,6 +448,10 @@ exec sleep infinity`,
 		await runFixture(new GenericContainer(testedImageRef), "toolchains.sh");
 	});
 
+	it("uses project Python configuration and module-aware Go defaults", async () => {
+		await runFixture(new GenericContainer(testedImageRef), "project-config.sh");
+	});
+
 	it("validates rendered Helm scenarios and preserves plain manifests", async () => {
 		await runFixture(new GenericContainer(testedImageRef), "helm.sh");
 	});
