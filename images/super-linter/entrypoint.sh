@@ -50,6 +50,8 @@ apply_runtime_defaults() {
 
 	set_default_env LOG_LEVEL WARN
 	set_default_env IGNORE_GITIGNORED_FILES true
+	# Keep golangci-lint and the compiler on compatible export-data formats.
+	set_default_env GOTOOLCHAIN local
 	set_default_env KUBERNETES_KUBECONFORM_SCHEMA_LOCATIONS "${DEFAULT_KUBERNETES_KUBECONFORM_SCHEMA_LOCATIONS}"
 	set_default_env KUBERNETES_KUBECONFORM_OPTIONS "$(build_kubernetes_kubeconform_options)"
 	set_default_env VALIDATE_JAVASCRIPT_TOOLCHAIN biome
@@ -125,6 +127,30 @@ apply_python_toolchain() {
 	esac
 }
 
+configure_project_linters() {
+	workspace="${DEFAULT_WORKSPACE:-${GITHUB_WORKSPACE:-/tmp/lint}}"
+	# A root module covers its packages. GO_MODULES lints them together, while
+	# standalone GO incorrectly passes files from different packages together.
+	if [ -f "${workspace}/go.mod" ] && [ "${VALIDATE_GO_MODULES:-true}" != false ]; then
+		set_default_env VALIDATE_GO false
+	fi
+
+	if [ ! -f "${workspace}/pyproject.toml" ]; then
+		return
+	fi
+	# Super-Linter resolves config filenames relative to its rules directory.
+	rules_path="${LINTER_RULES_PATH:-.github/linters}"
+	case "${rules_path}" in . | /) rules_path='' ;; esac
+	rules_directory="${workspace}/${rules_path}"
+	project_config="$(realpath -m --relative-to="${rules_directory}" "${workspace}/pyproject.toml")"
+	if [ ! -f "${rules_directory}/.python-black" ]; then
+		set_default_env PYTHON_BLACK_CONFIG_FILE "${project_config}"
+	fi
+	if [ ! -f "${rules_directory}/.isort.cfg" ]; then
+		set_default_env PYTHON_ISORT_CONFIG_FILE "${project_config}"
+	fi
+}
+
 normalize_commitlint_validation() {
 	# With both selectors disabled, preserve Super-Linter's native allowlist mode.
 	if [ -z "${VALIDATE_JAVASCRIPT_TOOLCHAIN}" ] && [ -z "${VALIDATE_PYTHON_TOOLCHAIN}" ]; then
@@ -161,6 +187,7 @@ main() {
 	apply_runtime_defaults
 	apply_javascript_toolchain
 	apply_python_toolchain
+	configure_project_linters
 	normalize_commitlint_validation
 	configure_commitlint
 	exec "${SUPER_LINTER_ENTRYPOINT}" "$@"
