@@ -1,4 +1,4 @@
-FROM quay.io/argoproj/argocd:v3.6.3
+FROM quay.io/argoproj/argocd:v3.6.4
 
 USER root
 
