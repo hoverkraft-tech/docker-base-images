@@ -185,7 +185,7 @@ jobs:
             }
 
       - if: steps.set-images-to-release.outputs.images-to-release
-        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@f165c0ca3e88604611481e1408ace1e0e3a5ee47 # 4.3.1
+        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
         with:
           value: ${{ steps.set-images-to-release.outputs.images-to-release }}
           artifact-name: images-to-release
@@ -197,7 +197,7 @@ jobs:
       images: ${{ steps.get-images-to-release.outputs.images }}
     steps:
       - id: get-matrix-outputs
-        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@f165c0ca3e88604611481e1408ace1e0e3a5ee47 # 4.3.1
+        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
         with:
           artifact-name: "images-to-release"
 
@@ -224,7 +224,7 @@ jobs:
       fail-fast: false
     steps:
       - id: plan-release
-        uses: hoverkraft-tech/ci-github-publish/actions/release/plan@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+        uses: hoverkraft-tech/ci-github-publish/actions/release/plan@0f92c1625100ba041012afd61da3a4d2536f37a3 # 3.1.3
         with:
           force: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
           prerelease: ${{ inputs.prerelease && 'true' || 'false' }}
@@ -251,7 +251,7 @@ jobs:
             }));
 
       - if: steps.set-planned-release.outputs.planned-release
-        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@f165c0ca3e88604611481e1408ace1e0e3a5ee47 # 4.3.1
+        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
         with:
           value: ${{ steps.set-planned-release.outputs.planned-release }}
           artifact-name: planned-releases
@@ -265,7 +265,7 @@ jobs:
       releases: ${{ steps.get-matrix-outputs.outputs.result }}
     steps:
       - id: get-matrix-outputs
-        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@f165c0ca3e88604611481e1408ace1e0e3a5ee47 # 4.3.1
+        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
         with:
           artifact-name: "planned-releases"
 
@@ -319,7 +319,7 @@ jobs:
       fail-fast: false
     steps:
       - id: create-release
-        uses: hoverkraft-tech/ci-github-publish/actions/release/create@bf24f894f60a3def62a8750f3964d05acb052c11 # 3.1.2
+        uses: hoverkraft-tech/ci-github-publish/actions/release/create@0f92c1625100ba041012afd61da3a4d2536f37a3 # 3.1.3
         env:
           CHANGELOG_SUMMARY: ${{ secrets.changelog-summary }}
         with:
