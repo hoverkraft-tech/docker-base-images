@@ -67,7 +67,7 @@ permissions: {}
 
 jobs:
   linter:
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@26f3d6878844ec53849eec6ac75af8d14ea402e9 # 5.0.0
     permissions:
       actions: read
       contents: read
@@ -263,7 +263,7 @@ jobs:
       - name: 📊 Parse coverage reports
         if: always()
         id: parse-coverage-reports
-        uses: hoverkraft-tech/ci-github-common/actions/quality/parse-ci-reports@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+        uses: hoverkraft-tech/ci-github-common/actions/quality/parse-ci-reports@26f3d6878844ec53849eec6ac75af8d14ea402e9 # 5.0.0
         with:
           report-name: "Test Results - ${{ matrix.name }}"
           report-paths: "auto:test,auto:coverage"
@@ -272,7 +272,7 @@ jobs:
 
       - name: 📊 Add coverage PR comment
         if: always() && github.event_name == 'pull_request' && steps.parse-coverage-reports.outputs.markdown
-        uses: hoverkraft-tech/ci-github-common/actions/create-or-update-comment@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+        uses: hoverkraft-tech/ci-github-common/actions/create-or-update-comment@26f3d6878844ec53849eec6ac75af8d14ea402e9 # 5.0.0
         with:
           title: "Code Coverage Report - ${{ matrix.name }}"
           body: ${{ steps.parse-coverage-reports.outputs.markdown }}
