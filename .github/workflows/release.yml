@@ -185,7 +185,7 @@ jobs:
             }
 
       - if: steps.set-images-to-release.outputs.images-to-release
-        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@26f3d6878844ec53849eec6ac75af8d14ea402e9 # 5.0.0
         with:
           value: ${{ steps.set-images-to-release.outputs.images-to-release }}
           artifact-name: images-to-release
@@ -197,7 +197,7 @@ jobs:
       images: ${{ steps.get-images-to-release.outputs.images }}
     steps:
       - id: get-matrix-outputs
-        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@26f3d6878844ec53849eec6ac75af8d14ea402e9 # 5.0.0
         with:
           artifact-name: "images-to-release"
 
@@ -251,7 +251,7 @@ jobs:
             }));
 
       - if: steps.set-planned-release.outputs.planned-release
-        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+        uses: hoverkraft-tech/ci-github-common/actions/set-matrix-output@26f3d6878844ec53849eec6ac75af8d14ea402e9 # 5.0.0
         with:
           value: ${{ steps.set-planned-release.outputs.planned-release }}
           artifact-name: planned-releases
@@ -265,7 +265,7 @@ jobs:
       releases: ${{ steps.get-matrix-outputs.outputs.result }}
     steps:
       - id: get-matrix-outputs
-        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+        uses: hoverkraft-tech/ci-github-common/actions/get-matrix-outputs@26f3d6878844ec53849eec6ac75af8d14ea402e9 # 5.0.0
         with:
           artifact-name: "planned-releases"
 
