@@ -118,7 +118,7 @@ on:
 permissions: {}
 jobs:
   continuous-integration:
-    uses: hoverkraft-tech/docker-base-images/.github/workflows/continuous-integration.yml@17ed5e6698896f28e8067b7a455375c8f66d9b96 # 1.1.0
+    uses: hoverkraft-tech/docker-base-images/.github/workflows/continuous-integration.yml@750c88fa3669a64fa07db9764180126bd8ffaaad # 1.1.2
     permissions:
       actions: read
       attestations: write
