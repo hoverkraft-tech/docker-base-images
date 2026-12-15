@@ -31,7 +31,7 @@ Check if some files have changed requiring the build of the given images.
 ## Usage
 
 ```yaml
-- uses: hoverkraft-tech/docker-base-images/actions/should-build-images@17ed5e6698896f28e8067b7a455375c8f66d9b96 # 1.1.0
+- uses: hoverkraft-tech/docker-base-images/actions/should-build-images@750c88fa3669a64fa07db9764180126bd8ffaaad # 1.1.2
   with:
     # Image names located in the 'images' folder.
     # Formatted as a JSON array.
