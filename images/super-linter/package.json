@@ -3,6 +3,6 @@
 	"private": true,
 	"type": "module",
 	"dependencies": {
-		"@hoverkraft/commitlint-config": "0.0.2"
+		"@hoverkraft/commitlint-config": "0.0.3"
 	}
 }
