@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   greetings:
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/greetings.yml@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/greetings.yml@ab5ca248ec48a35ec4dff02cb46bfab11b04acf1 # 6.0.1
     permissions:
       contents: read
       issues: write
