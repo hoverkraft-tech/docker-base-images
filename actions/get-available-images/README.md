@@ -31,7 +31,7 @@ Get the list of available images in the repository
 ## Usage
 
 ```yaml
-- uses: hoverkraft-tech/docker-base-images/actions/get-available-images@750c88fa3669a64fa07db9764180126bd8ffaaad # 1.1.2
+- uses: hoverkraft-tech/docker-base-images/actions/get-available-images@65800b2c7400956eb6b23597e78a0800e224e0fd # 1.1.3
 ```
 
 <!-- usage:end -->
