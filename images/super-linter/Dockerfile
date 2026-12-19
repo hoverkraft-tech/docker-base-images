@@ -5,6 +5,10 @@ RUN npm ci --prefix /usr/local/lib/super-linter --ignore-scripts --no-audit --no
     && npm cache clean --force
 ENV NODE_PATH=/usr/local/lib/super-linter/node_modules
 
+# Local users cannot traverse the upstream plugin directory under /root.
+RUN mv "$TFLINT_PLUGIN_DIR" /usr/local/share/tflint-plugins
+ENV TFLINT_PLUGIN_DIR=/usr/local/share/tflint-plugins
+
 HEALTHCHECK --interval=5m --timeout=10s --start-period=30s --retries=3 CMD ["/bin/sh", "-c", "test -d /github/home"]
 
 COPY entrypoint.sh /usr/local/bin/super-linter-entrypoint
