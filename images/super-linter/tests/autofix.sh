@@ -8,6 +8,7 @@ test "$(stat -c '%u:%g' /github/home)" = 2345:3456
 workspace=$(mktemp -d)
 cd "$workspace"
 git init --quiet
+tflint --config=/action/lib/.automation/.tflint.hcl
 printf '#!/bin/sh\nif true;then\necho hi\nfi\n' >example.sh
 export DEFAULT_WORKSPACE="$workspace"
 export VALIDATE_JAVASCRIPT_TOOLCHAIN='' VALIDATE_PYTHON_TOOLCHAIN=''

@@ -474,7 +474,7 @@ exec sleep infinity`,
 		);
 	});
 
-	it("preserves local ownership when fixing files in a child image", async () => {
+	it("loads TFLint plugins and preserves file ownership in a non-root child image", async () => {
 		const buildContext = await fs.mkdtemp(
 			path.join(os.tmpdir(), "super-linter-onbuild-"),
 		);
