@@ -45,7 +45,7 @@ on:
 permissions: {}
 jobs:
   release:
-    uses: hoverkraft-tech/docker-base-images/.github/workflows/release.yml@65800b2c7400956eb6b23597e78a0800e224e0fd # 1.1.3
+    uses: hoverkraft-tech/docker-base-images/.github/workflows/release.yml@d3b3aa25b5a216625d107bf57a97d9c4a8b51fdd # 1.1.5
     permissions:
       attestations: write
       contents: write
