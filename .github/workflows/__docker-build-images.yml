@@ -168,7 +168,7 @@ jobs:
   build-images:
     needs: prepare-images-to-build
     if: needs.prepare-images-to-build.outputs.images
-    uses: hoverkraft-tech/ci-github-container/.github/workflows/docker-build-images.yml@dbedfb4cb17babf5aaf490ae9ff0a18da81cac08 # 4.3.0
+    uses: hoverkraft-tech/ci-github-container/.github/workflows/docker-build-images.yml@d8e79aa23daa46dc52ed5e0e708627836ff6e6ed # 5.1.0
     permissions:
       attestations: write
       contents: read
@@ -274,7 +274,7 @@ jobs:
             core.summary.addHeading(summaryTitle, 2).addRaw(summaryContent);
             await core.summary.write();
 
-      - uses: hoverkraft-tech/ci-github-common/actions/create-or-update-comment@fb44045f079aaed5e7efe21138194a32c9b19025 # 4.3.4
+      - uses: hoverkraft-tech/ci-github-common/actions/create-or-update-comment@a5818491c7501e5e7c8880ddeaf2722ee6d047c0 # 8.1.2
         if: github.event.pull_request.number && steps.generate-summary.outputs.summary-body
         with:
           title: "## ${{ steps.generate-summary.outputs.summary-title }}"
